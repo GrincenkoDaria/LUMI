@@ -1,0 +1,74 @@
+#:import hex kivy.utils.get_color_from_hex
+
+<AuthInput@TextInput>:
+    multiline: False
+    size_hint_y: None
+    height: '56dp'
+    padding: ['18dp', '16dp']
+    font_size: '18sp'
+    background_normal: ''
+    background_active: ''
+    background_color: hex('#3c1e64')
+    foreground_color: hex('#fff9e6')
+    hint_text_color: hex('#fff9e6')
+    cursor_color: hex('#fff4c2')
+
+<Auth>:
+    canvas.before:
+        Color:
+            rgba: hex('#3c1e64')
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    FloatLayout:
+        BoxLayout:
+            id: card
+            orientation: 'vertical'
+            size_hint: 0.92, None
+            height: '360dp'
+            pos_hint: {'center_x': 0.5, 'y': 0.14}
+            padding: ['22dp', '45dp', '22dp', '22dp']
+            spacing: '16dp'
+            canvas.before:
+                Color:
+                    rgba: hex('#503278')
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(25)]
+
+            Label:
+                text: 'Registrácia'
+                font_size: '26sp'
+                bold: True
+                color: hex('#fff4c2')
+                size_hint_y: None
+                height: '28dp'
+
+            AuthInput:
+                hint_text: 'Meno'
+
+            AuthInput:
+                hint_text: 'Email'
+
+            AuthInput:
+                hint_text: 'Heslo'
+                password: True
+
+            Button:
+                text: 'Späť'
+                size_hint_y: None
+                height: '45dp'
+                font_size: '18sp'
+                background_normal: ''
+                background_color: hex('#b491b4')
+                color: hex('#fff9e6')
+                on_release: root.manager.current = 'home'
+
+        Image:
+            source: 'assets/img/registracia.png'
+            size_hint: 0.9, None
+            height: '225dp'
+            pos_hint: {'center_x': 0.5}
+            y: card.top - dp(52)

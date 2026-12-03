@@ -1,0 +1,52 @@
+#:import hex kivy.utils.get_color_from_hex
+
+<SplashScreen>:
+    canvas.before:
+        Color:
+            rgba: hex('#3c1e64')
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: ['35dp', '50dp', '35dp', '60dp']
+        spacing: '20dp'
+
+        Image:
+            source: 'assets/img/LUMItext.png'
+            size_hint_y: 0.25
+
+        Image:
+            source: 'assets/img/dog.gif'
+            anim_delay: 0.03
+            size_hint_y: 0.50
+            allow_stretch: True
+            keep_ratio: True
+
+        Label:
+            text: root.citat
+            font_size: '16sp'
+            italic: True
+            color: hex('#fff9e6')
+            halign: 'center'
+            text_size: self.width, None
+            size_hint_y: 0.15
+
+        Widget:
+            size_hint_y: None
+            height: '18dp'
+            canvas:
+                Color:
+                    rgba: hex('#b491b4')
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(9)]
+                Color:
+                    rgba: hex('#fff4c2')
+                RoundedRectangle:
+                    pos: self.pos
+                    size: (self.width * root.progress / 100, self.height)
+                    radius: [dp(9)]
+
